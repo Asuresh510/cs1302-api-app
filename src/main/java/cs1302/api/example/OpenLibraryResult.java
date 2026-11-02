@@ -6,6 +6,14 @@ package cs1302.api.example;
  * @see cs1302.api.example.OpenLibrarySearchApiExample
  */
 public class OpenLibraryResult {
+
+    /**
+     * Constructs an {@code OpenLibraryResult} object.
+     */
+    public OpenLibraryResult() {
+        // No explicit initialization is needed.
+    } // OpenLibraryResult
+
     int numFound;
     OpenLibraryDoc[] docs;
 } // OpenLibraryResult

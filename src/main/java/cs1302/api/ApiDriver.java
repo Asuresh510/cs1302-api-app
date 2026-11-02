@@ -8,6 +8,13 @@ import javafx.application.Application;
 public class ApiDriver {
 
     /**
+     * Constructs an {@code ApiDriver} object.
+     */
+    public ApiDriver() {
+        // No explicit initialization is needed.
+    } // ApiDriver
+
+    /**
      * Main entry-point into the application.
      * @param args the command-line arguments.
      */

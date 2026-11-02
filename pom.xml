@@ -5,10 +5,10 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>cs1302.api</groupId>
-  <artifactId>cs1302-api</artifactId>
-  <version>2025.11-SNAPSHOT</version>
+  <artifactId>cs1302-api-app</artifactId>
+  <version>2026.fa-SNAPSHOT</version>
 
-  <name>cs1302-api</name>
+  <name>cs1302-api-app</name>
   <url>${cs1302.webwork.url}</url>
   <description>cs1302-api-app is a final project for CSCI 1302.</description>
   <inceptionYear>2021</inceptionYear>
@@ -20,11 +20,9 @@
 
   <properties>
     <!-- version settings -->
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
-    <maven.compiler.release>17</maven.compiler.release>
-    <gson.version>2.10.1</gson.version>
-    <openjfx.version>17.0.17</openjfx.version>
+    <maven.compiler.release>25</maven.compiler.release>
+    <gson.version>2.15.0</gson.version>
+    <openjfx.version>25.0.5</openjfx.version>
     <!-- general settings -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <teamlist.showAvatarImages>false</teamlist.showAvatarImages>
@@ -141,10 +139,6 @@
           <version>3.6.2</version>
         </plugin>
         <plugin>
-          <artifactId>maven-changelog-plugin</artifactId>
-          <version>3.0.0-M1</version>
-        </plugin>
-        <plugin>
           <artifactId>maven-clean-plugin</artifactId>
           <version>3.5.0</version>
         </plugin>
@@ -178,7 +172,7 @@
         </plugin>
         <plugin>
           <artifactId>maven-site-plugin</artifactId>
-          <version>4.0.0-M16</version>
+          <version>3.22.0</version>
         </plugin>
         <plugin>
           <artifactId>maven-project-info-reports-plugin</artifactId>
@@ -226,7 +220,7 @@
             <configuration>
               <rules>
                 <requireJavaVersion>
-                  <version>(17,)</version>
+                  <version>[25,26)</version>
                 </requireJavaVersion>
                 <requireMavenVersion>
                   <version>3.9.0</version>
@@ -239,6 +233,9 @@
                   </excludes>
                   <includes>
                     <include>com.google.code.gson:gson</include>
+                    <!-- Supporting dependencies of Gson and JavaFX Web. -->
+                    <include>com.google.errorprone:error_prone_annotations</include>
+                    <include>org.openjfx:jdk-jsobject</include>
                     <include>org.openjfx:javafx-base</include>
                     <include>org.openjfx:javafx-controls</include>
                     <include>org.openjfx:javafx-fxml</include>
@@ -246,7 +243,7 @@
                     <include>org.openjfx:javafx-media</include>
                     <include>org.openjfx:javafx-web</include>
                   </includes>
-                  <message>You are not permitted to use any Java APIs that are not included with Java 17, JavaFX, Gson, or the starter code.</message>
+                  <message>You are not permitted to use any Java APIs that are not included with Java 25, JavaFX, Gson, or the starter code.</message>
                 </bannedDependencies>
                 <banDependencyManagementScope>
                   <excludes>
@@ -272,9 +269,10 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <configuration>
-          <executable>java</executable>
+          <executable>${java.home}/bin/java</executable>
           <arguments>
             <argument>-Dprism.order=sw</argument>
+            <argument>--enable-native-access=javafx.graphics,javafx.media,javafx.web</argument>
             <argument>--module-path</argument> <!-- or -p  -->
             <modulepath/>
             <argument>--module</argument> <!-- or -m -->
@@ -306,12 +304,11 @@
         <artifactId>maven-javadoc-plugin</artifactId>
         <version>3.12.0</version>
         <configuration>
-          <source>17</source>
+          <source>${maven.compiler.release}</source>
           <show>protected</show>
           <author>true</author>
           <links>
-            <link>https://javadoc.io/doc/org.openjfx/javafx-controls/${openjfx.version}</link>
-            <link>https://javadoc.io/doc/com.google.code.gson/gson/${gson.version}</link>
+            <link>https://openjfx.io/javadoc/25/</link>
           </links>
           <defaultVersion>${project.version}</defaultVersion>
         </configuration>
@@ -322,11 +319,6 @@
             </reports>
           </reportSet>
         </reportSets>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-changelog-plugin</artifactId>
-        <version>2.3</version>
       </plugin>
       <plugin>
         <artifactId>maven-checkstyle-plugin</artifactId>
@@ -341,6 +333,7 @@
           <configLocation>https://raw.githubusercontent.com/cs1302uga/cs1302-styleguide/refs/heads/master/cs1302_checks.xml</configLocation>
           <consoleOutput>true</consoleOutput>
           <failsOnError>true</failsOnError>
+          <linkXRef>false</linkXRef>
         </configuration>
       </plugin>
     </plugins>

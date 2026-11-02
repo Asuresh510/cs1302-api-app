@@ -9,7 +9,7 @@ Markdown is transformed into nice-looking HTML.
 
 > Please provide a friendly description of your app, including the
 > primary functions available to users of the app. Be sure to describe
-> exactly what APIs two you are using and how they relate to your
+> exactly which two APIs you are using and how they relate to your
 > custom components.
 
 > **Also, include the GitHub `https` URL to your repository.**
@@ -59,6 +59,6 @@ TODO WRITE / REPLACE
 ## Part 3: Retrospect
 
 > If you could start the project over from scratch, what do
-> you think might do differently and why?
+> you think you might do differently and why?
 
 TODO WRITE / REPLACE

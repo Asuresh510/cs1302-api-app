@@ -22,6 +22,7 @@ import com.google.gson.GsonBuilder;
  * $ ./run.sh cs1302.api.example.OpenLibrarySearchApiExample
  * </pre>
  *
+ * <p>
  * or both of these commands:
  *
  * <pre>
@@ -29,22 +30,29 @@ import com.google.gson.GsonBuilder;
  * $ mvn -e exec:exec -Dexec.mainClass=cs1302uga.api/cs1302.api.example.OpenLibrarySearchApiExample
  * </pre>
  *
- * @see <a href="https://github.com/cs1302uga/cs1302-api-app/blob/main/APPENDIX_API.md#api-example-open-library-search-api">API Example: Open Library Search API</a>
+ * @see <a href="https://cs1302book.com/projects/cs1302-api-app/cs1302-api-app-api.html#api-example-open-library-search-api">API Example: Open Library Search API</a>
  * @see cs1302.api.example.OpenLibraryResult
  * @see cs1302.api.example.OpenLibraryDoc
  */
 public class OpenLibrarySearchApiExample {
 
+    /**
+     * Constructs an {@code OpenLibrarySearchApiExample} object.
+     */
+    public OpenLibrarySearchApiExample() {
+        // No explicit initialization is needed.
+    } // OpenLibrarySearchApiExample
+
     /** HTTP client. */
     public static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
         .version(HttpClient.Version.HTTP_2)           // uses HTTP protocol version 2 where possible
         .followRedirects(HttpClient.Redirect.NORMAL)  // always redirects, except from HTTPS to HTTP
-        .build();                                     // builds and returns a HttpClient object
+        .build();                                     // creates the HTTP client
 
     /** Google {@code Gson} object for parsing JSON-formatted strings. */
-    public static Gson GSON = new GsonBuilder()
+    public static final Gson GSON = new GsonBuilder()
         .setPrettyPrinting()                          // enable nice output when printing
-        .create();                                    // builds and returns a Gson object
+        .create();                                    // returns with a reference to a Gson object
 
     /** Endpoint URI for the Open Library Search API. */
     private static final String ENDPOINT = "https://openlibrary.org/search.json";
@@ -67,10 +75,9 @@ public class OpenLibrarySearchApiExample {
     } // main
 
     /**
-     * Return an {@code Optional} describing the root element of the JSON
-     * response for a "search" query.
+     * Searches for books using the supplied query.
      * @param q query string
-     * @return an {@code Optional} describing the root element of the response
+     * @return a reference to the search result, or {@code null} if the request fails
      */
     public static OpenLibraryResult search(String q) {
         System.out.printf("Searching for: %s\n", q);
@@ -84,18 +91,21 @@ public class OpenLibrarySearchApiExample {
             String json = OpenLibrarySearchApiExample.fetchString(url);
             OpenLibraryResult result = GSON.fromJson(json, OpenLibraryResult.class);
             return result;
-        } catch (IllegalArgumentException | IOException | InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        } catch (IllegalArgumentException | IOException e) {
             return null;
         } // try
     } // search
 
     /**
-     * Returns the response body string data from a URI.
+     * Fetches the response body from a URI.
      * @param uri location of desired content
-     * @return response body string
+     * @return a reference to the response body string
      * @throws IOException if an I/O error occurs when sending or receiving
      * @throws InterruptedException if the HTTP client's {@code send} method is
-     *    interrupted
+     *     interrupted
      */
     private static String fetchString(String uri) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
