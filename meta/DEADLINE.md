@@ -1,64 +1,23 @@
-# Deadline
+# Project 4: API App (`cs1302-api-app`)
 
-Modify this file to satisfy a submission requirement related to the project
-deadline. Please keep this file organized using Markdown. If you click on
-this file in your GitHub repository website, then you will see that the
-Markdown is transformed into nice-looking HTML.
+## Application Description
+**Space & Culinary Explorer** is a JavaFX desktop application that lets users explore real-time spaceflight news and international dishes without writing code. Users switch between two dedicated tabs—one for the **Spaceflight News API** and one for **TheMealDB API**—interacting with custom input panes and visual result viewers featuring live web images (`ImageView`) and structured metadata labels.
 
-## Part 1.1: App Description
+## APIs Used
 
-> Please provide a friendly description of your app, including the
-> primary functions available to users of the app. Be sure to describe
-> exactly which two APIs you are using and how they relate to your
-> custom components.
+### 1. Spaceflight News API (v4)
+* **Public-APIs Category:** Science & Math
+* **Request URL Format:** `https://api.spaceflightnewsapi.net/v4/articles/?search={topic}&limit={limit}`
+* **Authentication:** None required (no OAuth or API key).
+* **Rate Limits:** Fair-use throttling on the public v4 endpoint. Handled via request tracking and a 1.5-second cooldown communicated in the bottom status bar.
 
-> **Also, include the GitHub `https` URL to your repository.**
+### 2. TheMealDB API
+* **Public-APIs Category:** Food & Drink
+* **Search URL Format:** `https://www.themealdb.com/api/json/v1/1/search.php?s={dish}`
+* **Authentication:** None required (uses the public v1 endpoint; no OAuth or personal credentials).
+* **Rate Limits:** Standard fair-use throttling on the public v1 endpoint. Handled via request counting and a 1.5-second cooldown communicated in the bottom status bar.
 
-TODO WRITE / REPLACE
-
-## Part 1.2: APIs
-
-> For each RESTful JSON API that your app uses (at least two are
-> required), include an example URL for a typical request made by your
-> app as well as an example of a typical response in JSON. If you need
-> to include additional notes (e.g., regarding API keys or rate
-> limits), then you can do that below the URL/URI. Placeholders for
-> this information are provided below. If your app uses more than two
-> RESTful JSON APIs, then include them with similar formatting.
-
-### API 1
-
-```
-https://.../replace/me
-```
-
-```json
-{ replace with json }
-```
-> Replace this line with notes (if needed) or remove it (if not needed).
-
-### API 2
-
-```
-https://../replace/me
-```
-
-```json
-{ replace with json }
-```
-
-> Replace this line with notes (if needed) or remove it (if not needed).
-
-## Part 2: New
-
-> What is something new and/or exciting that you learned from working
-> on this project?
-
-TODO WRITE / REPLACE
-
-## Part 3: Retrospect
-
-> If you could start the project over from scratch, what do
-> you think you might do differently and why?
-
-TODO WRITE / REPLACE
+## What I Learned
+* Architecting modular JavaFX custom components (`SpaceInputPane`, `SpaceVisualPane`, `MealInputPane`, `MealVisualPane`) that cleanly separate input controls from visual presentation.
+* Executing non-blocking HTTP GET requests with `java.net.http.HttpClient` on daemon threads and updating UI nodes safely via `Platform.runLater`.
+* Parsing complex JSON responses into typed Java POJOs using `Gson.fromJson` and `@SerializedName` annotations.
